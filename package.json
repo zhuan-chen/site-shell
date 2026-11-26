@@ -1,6 +1,9 @@
 {
   "private": true,
   "type": "module",
+  "imports": {
+    "#/*": "./*"
+  },
   "dependencies": {
     "remix": "3.3.0"
   },

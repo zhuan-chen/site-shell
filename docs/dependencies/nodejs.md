@@ -50,6 +50,39 @@ because a bare `node` uses whatever is first on `PATH`:
 With neither, a bare `node` fails with "command not found" instead of running
 the wrong version.
 
+## Imports
+
+`package.json` maps a `#/` prefix to this repository's root in its `imports`
+field (see
+[subpath imports](https://nodejs.org/api/packages.html#subpath-imports)). An
+`imports` key that starts with `#/` needs Node.js 24.14.0 or later on the 24
+release line, or Node.js 25.4.0 or later. When to use `#/` is in
+[`import.md`](../conventions/import.md#specifier).
+
+```json
+"imports": {
+  "#/*": "./*"
+}
+```
+
+On the server, `node-tsx` leaves the specifier as written, and Node.js resolves
+`#/` through `imports`. With `module` set to `NodeNext`, the type checker
+resolves imports as Node.js does. In the browser, `remix/assets` compiles each
+file on its own, and its resolver follows `imports`.
+
+A `paths` entry in `tsconfig.json` can alias the same prefix, but TypeScript
+does not rewrite a `paths` match into the import. `node-tsx` runs the source as
+written, so Node.js never reads `paths`. Frameworks such as Next.js and React
+Router can use `paths` for the run, because a bundler resolves that alias before
+the code runs. Remix does not bundle, so the specifier stays as written (see
+[Religiously Runtime](https://github.com/remix-run/remix/blob/remix@3.3.0/packages/remix/guides/01-start-here.md?plain=1#L18)).
+
+When both `imports` and `paths` are set, Node.js follows the `imports` target
+while the type checker and the `remix/assets` resolver follow the `paths`
+target. The same target keeps them on one file, and divergent targets lead them
+to different files. This repository keeps only `imports`, so Node.js, the type
+checker, and the resolver share one target.
+
 ## Upgrade
 
 Change the version in `engines.runtime`. When the major version changes, also
