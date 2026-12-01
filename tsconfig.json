@@ -146,7 +146,8 @@
     // Completeness
 
     // Skip checking .d.ts files, mostly the types of dependencies, whose errors
-    // aren't this project's to fix.
+    // aren't this repository's to fix. A declaration this repository owns
+    // belongs in a .ts file, so a type error in it is still reported.
     // See: https://www.typescriptlang.org/tsconfig/#skipLibCheck
     "skipLibCheck": true
   }
