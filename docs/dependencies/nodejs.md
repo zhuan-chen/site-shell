@@ -18,7 +18,7 @@ Anything runtime-specific shows up in only two places:
    connect the runtime's server to `router.fetch()`.
 
 2. The tooling that runs, reloads, and tests the code. In
-   [Remix's starter template](https://github.com/remix-run/remix/tree/remix@3.3.0/template),
+   [Remix's starter template](https://github.com/remix-run/remix/tree/remix@3.4.0/template),
    TypeScript and JSX run through `node --import remix/node-tsx`, and hot
    reloading comes from `remix/node-hmr`, which uses Node.js module hooks; the
    CLI and test runner are written against Node.js built-in modules too.
@@ -75,7 +75,7 @@ does not rewrite a `paths` match into the import. `node-tsx` runs the source as
 written, so Node.js never reads `paths`. Frameworks such as Next.js and React
 Router can use `paths` for the run, because a bundler resolves that alias before
 the code runs. Remix does not bundle, so the specifier stays as written (see
-[Religiously Runtime](https://github.com/remix-run/remix/blob/remix@3.3.0/packages/remix/guides/01-start-here.md?plain=1#L18)).
+[Religiously Runtime](https://github.com/remix-run/remix/blob/remix@3.4.0/packages/remix/guides/01-start-here.md?plain=1#L18)).
 
 When both `imports` and `paths` are set, Node.js follows the `imports` target
 while the type checker and the `remix/assets` resolver follow the `paths`

@@ -12,7 +12,7 @@ const baseEnvShape = {
     "production",
 
     // Set by the Remix test runner when it is unset.
-    // See: https://github.com/remix-run/remix/blob/remix@3.3.0/packages/test/src/cli.ts#L68-L71
+    // See: https://github.com/remix-run/remix/blob/remix@3.4.0/packages/test/src/cli.ts#L68-L71
     "test",
   ]),
 }
